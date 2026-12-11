@@ -1,0 +1,288 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: #fdfbf7;
+    overflow-x: hidden;
+    overflow-x: clip;
+  }
+  img {
+    -webkit-user-drag: none;
+  }
+  :focus-visible {
+    outline: 2px solid #fb7185;
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  /* Grain Texture */
+  .bg-grain {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 50;
+    opacity: 0.05;
+    /* small repeating tile: the fractal noise is computed once, not for the whole screen */
+    background-size: 180px 180px;
+    background-repeat: repeat;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' width='200' height='200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='1'/%3E%3C/svg%3E");
+  }
+
+  /*
+   * Animated background mesh.
+   * Lives on its own fixed, viewport-sized compositor layer so the
+   * animation only repaints one screen's worth of pixels instead of
+   * the entire (very tall) page every frame.
+   */
+  .bg-animated-mesh {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(-45deg, #fff1f2, #ffe4e6, #fff7ed, #fdf2f8);
+    background-size: 400% 400%;
+    animation: gradient 15s ease infinite;
+    will-change: background-position;
+    transform: translateZ(0);
+  }
+
+  .paper-texture {
+    background-image: url("https://www.transparenttextures.com/patterns/cream-paper.png");
+  }
+
+  /* Ambient particles: pure CSS so they run on the compositor thread */
+  .ambient-particle {
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-radius: 9999px;
+    background-image: linear-gradient(to right, rgb(255 255 255 / 0.6), rgb(254 205 211 / 0.4));
+    filter: blur(2px);
+    will-change: transform;
+    animation: particle-drift var(--dur) linear infinite alternate;
+    animation-delay: var(--delay);
+  }
+
+  /* Drifting background words on the intro */
+  .hero-word {
+    animation-name: hero-word;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    animation-fill-mode: both;
+    will-change: transform, opacity;
+  }
+
+  /* Seamless marquee track */
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    will-change: transform;
+  }
+
+  /* Image fade-in on load */
+  .fade-img {
+    opacity: 0;
+    transition: opacity 700ms cubic-bezier(0.22, 1, 0.36, 1), filter 500ms ease, transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .fade-img[data-loaded='true'] {
+    opacity: 1;
+  }
+}
+
+@layer utilities {
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+  .backface-hidden {
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+  }
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+}
+
+@keyframes gradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ---------- Heart button: floating bubble hearts ---------- */
+.bubble-heart {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--size);
+  height: var(--size);
+  margin: calc(var(--size) / -2) 0 0 calc(var(--size) / -2);
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+  animation: bubble-rise var(--dur) cubic-bezier(0.37, 0, 0.45, 1) forwards;
+}
+.bubble-heart__sway {
+  display: block;
+  width: 100%;
+  height: 100%;
+  animation: bubble-sway var(--sway-dur) ease-in-out infinite alternate;
+}
+.bubble-heart svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 2px 4px rgb(244 63 94 / 0.25));
+  animation: bubble-pop 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+@keyframes bubble-rise {
+  0% { transform: translate3d(0, 0, 0); opacity: 0; }
+  6% { opacity: var(--alpha); }
+  72% { opacity: var(--alpha); }
+  100% { transform: translate3d(var(--drift), calc(-1 * var(--rise)), 0); opacity: 0; }
+}
+@keyframes bubble-sway {
+  from { transform: translate3d(calc(-1 * var(--sway)), 0, 0) rotate(-10deg); }
+  to { transform: translate3d(var(--sway), 0, 0) rotate(10deg); }
+}
+@keyframes bubble-pop {
+  from { transform: scale(0.1); }
+  to { transform: scale(1); }
+}
+
+/* ---------- Global tap feedback ---------- */
+.fx-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 70;
+  overflow: hidden;
+}
+.fx-ring {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  border-radius: 9999px;
+  border: 1.5px solid rgb(251 113 133 / 0.7);
+  background: rgb(253 164 175 / 0.15);
+  animation: fx-ring 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.fx-particle {
+  position: absolute;
+  display: block;
+  will-change: transform, opacity;
+  animation: fx-burst var(--d) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.fx-particle svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+@keyframes fx-ring {
+  from { transform: scale(0.2); opacity: 1; }
+  to { transform: scale(var(--ring-scale, 4.5)); opacity: 0; }
+}
+@keyframes fx-burst {
+  0% { transform: translate(-50%, -50%) scale(0) rotate(0deg); opacity: 1; }
+  35% { opacity: 1; }
+  100% {
+    transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy) + 10px)) scale(0.5) rotate(var(--rot));
+    opacity: 0;
+  }
+}
+
+/* ---------- Candid double-tap heart ---------- */
+@keyframes love-pop {
+  0% { transform: scale(0) rotate(-15deg); opacity: 0; }
+  15% { transform: scale(1.25) rotate(5deg); opacity: 1; }
+  30% { transform: scale(0.95) rotate(0deg); opacity: 1; }
+  45% { transform: scale(1.05); opacity: 1; }
+  80% { transform: scale(1) translateY(0); opacity: 1; }
+  100% { transform: scale(1.1) translateY(-30px); opacity: 0; }
+}
+.love-pop {
+  animation: love-pop 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes hero-word {
+  0% { transform: translate3d(-100%, var(--wy, 0), 0); opacity: 0; }
+  50% { opacity: 0.4; }
+  100% { transform: translate3d(100vw, var(--wy, 0), 0); opacity: 0; }
+}
+
+@keyframes particle-drift {
+  from {
+    transform: translate3d(var(--x0), var(--y0), 0) rotate(0deg) scale(var(--s));
+  }
+  to {
+    transform: translate3d(var(--x1), var(--y1), 0) rotate(var(--r)) scale(var(--s));
+  }
+}
+
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #fecdd3; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #fb7185; }
+
+
+/* Love-o-meter bubbles */
+.meter-bubble {
+  animation: meter-bubble 2.4s ease-in infinite;
+}
+@keyframes meter-bubble {
+  0% { transform: translate3d(0, 0, 0) scale(0.6); opacity: 0; }
+  20% { opacity: 1; }
+  100% { transform: translate3d(0, -14rem, 0) scale(1.2); opacity: 0; }
+}
+
+/* ---------- Finale: gold foil + dust ---------- */
+.foil-text {
+  background: linear-gradient(110deg, #a77b2a 0%, #f3dc9a 18%, #c99a3d 36%, #fff4cf 50%, #c99a3d 64%, #f0d68e 80%, #8a6420 100%);
+  background-size: 260% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: foil-sheen 7s ease-in-out infinite;
+  filter: drop-shadow(0 2px 14px rgba(212, 166, 74, 0.25));
+}
+@keyframes foil-sheen {
+  0%, 100% { background-position: 100% 50%; }
+  50% { background-position: 0% 50%; }
+}
+.gold-mote {
+  position: absolute;
+  bottom: -10px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, #fff3c9 0%, #e8c372 60%, transparent 100%);
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: gold-rise var(--dur) linear infinite;
+  animation-delay: var(--delay);
+}
+@keyframes gold-rise {
+  0% { transform: translate3d(0, 0, 0); opacity: 0; }
+  10% { opacity: var(--alpha); }
+  85% { opacity: var(--alpha); }
+  100% { transform: translate3d(var(--drift), -105svh, 0); opacity: 0; }
+}

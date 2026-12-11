@@ -70,29 +70,53 @@ export const FUTURE_PROMISES: FuturePromise[] = [
 export const CANDIDS: CandidPhoto[] = Array.from({ length: 40 }, (_, i) => ({
     id: i + 1,
     // localPath: `/photos/candids/${i + 1}.jpg`,
-    url: `https://picsum.photos/seed/candid${i + 1}/600/${Math.random() > 0.5 ? 800 : 450}`, // Mix of portrait/landscape
-    caption: i % 5 === 0 ? "Pure Magic ✨" : "" 
+    // Deterministic portrait/landscape mix so the layout stays stable across reloads
+    url: `https://picsum.photos/seed/candid${i + 1}/600/${(i * 7 + 3) % 5 < 3 ? 800 : 450}.webp`,
+    caption: i % 7 === 3 ? "pure magic" : ""
 }));
 
+// Handwritten notes under the candid polaroids (used when a photo has no caption).
+// Edit freely — they cycle through the photos in order.
+export const CANDID_NOTES: string[] = [
+  "that smile",
+  "caught you",
+  "my favourite view",
+  "no filter needed",
+  "you, laughing",
+  "stole this one",
+  "how are you real?",
+  "this look ♡",
+  "golden hour, golden you",
+  "can't stop staring",
+  "mine",
+  "unbothered & perfect",
+  "candid queen",
+  "pause this moment",
+  "heart = gone",
+];
+
+// The little note halfway through the candid photos.
+export const CANDID_INTERLUDE = "I take a hundred photos of you, and every single one becomes my favourite.";
+
 export const FUNNY_MOMENTS: FunnyMoment[] = [
-  { id: 1, url: "https://picsum.photos/seed/funny1/600/800", caption: "Masterchef", sticker: "🔥", rotation: -5, comment: "Burnt toast again" },
-  { id: 2, url: "https://picsum.photos/seed/funny2/600/450", caption: "Lost", sticker: "🗺️", rotation: 6, comment: "No GPS signal" },
-  { id: 3, url: "https://picsum.photos/seed/funny3/600/800", caption: "Nap Time", sticker: "💤", rotation: -3, comment: "Drooling..." },
-  { id: 4, url: "https://picsum.photos/seed/funny4/600/800", caption: "Serious Mode", sticker: "🤪", rotation: 4, comment: "Lasted 1 sec" },
-  { id: 5, url: "https://picsum.photos/seed/funny5/600/500", caption: "Dance Queen", sticker: "💃", rotation: -6, comment: "Groovy" },
-  { id: 6, url: "https://picsum.photos/seed/funny6/600/800", caption: "Bad Hair Day", sticker: "🎨", rotation: 3, comment: "Help!" },
-  { id: 7, url: "https://picsum.photos/seed/funny7/600/450", caption: "Spa Night", sticker: "👻", rotation: -4, comment: "Scary!" },
-  { id: 8, url: "https://picsum.photos/seed/funny8/600/800", caption: "Gamer Rage", sticker: "🎮", rotation: 5, comment: "I let you win" },
-  { id: 9, url: "https://picsum.photos/seed/funny9/600/800", caption: "Ice Cream", sticker: "🍦", rotation: -2, comment: "Brain freeze" },
-  { id: 10, url: "https://picsum.photos/seed/funny10/600/450", caption: "Karaoke", sticker: "🎤", rotation: 4, comment: "My ears hurt" },
-  { id: 11, url: "https://picsum.photos/seed/funny11/600/800", caption: "Shopping", sticker: "🛍️", rotation: -3, comment: "Bag holder" },
-  { id: 12, url: "https://picsum.photos/seed/funny12/600/500", caption: "Gym?", sticker: "💪", rotation: 2, comment: "More like nap" },
+  { id: 1, url: "https://picsum.photos/seed/funny1/600/800.webp", caption: "Masterchef", sticker: "chef's kiss", rotation: -5, comment: "Burnt toast again" },
+  { id: 2, url: "https://picsum.photos/seed/funny2/600/450.webp", caption: "Lost", sticker: "lost again", rotation: 6, comment: "No GPS signal" },
+  { id: 3, url: "https://picsum.photos/seed/funny3/600/800.webp", caption: "Nap Time", sticker: "zzz", rotation: -3, comment: "Drooling..." },
+  { id: 4, url: "https://picsum.photos/seed/funny4/600/800.webp", caption: "Serious Mode", sticker: "so serious", rotation: 4, comment: "Lasted 1 sec" },
+  { id: 5, url: "https://picsum.photos/seed/funny5/600/500.webp", caption: "Dance Queen", sticker: "diva", rotation: -6, comment: "Groovy" },
+  { id: 6, url: "https://picsum.photos/seed/funny6/600/800.webp", caption: "Bad Hair Day", sticker: "bad hair", rotation: 3, comment: "Help!" },
+  { id: 7, url: "https://picsum.photos/seed/funny7/600/450.webp", caption: "Spa Night", sticker: "boo!", rotation: -4, comment: "Scary!" },
+  { id: 8, url: "https://picsum.photos/seed/funny8/600/800.webp", caption: "Gamer Rage", sticker: "gg", rotation: 5, comment: "I let you win" },
+  { id: 9, url: "https://picsum.photos/seed/funny9/600/800.webp", caption: "Ice Cream", sticker: "brr!", rotation: -2, comment: "Brain freeze" },
+  { id: 10, url: "https://picsum.photos/seed/funny10/600/450.webp", caption: "Karaoke", sticker: "encore!", rotation: 4, comment: "My ears hurt" },
+  { id: 11, url: "https://picsum.photos/seed/funny11/600/800.webp", caption: "Shopping", sticker: "haul", rotation: -3, comment: "Bag holder" },
+  { id: 12, url: "https://picsum.photos/seed/funny12/600/500.webp", caption: "Gym?", sticker: "nap > gym", rotation: 2, comment: "More like nap" },
 ];
 
 export const MEMORIES: Memory[] = [
   {
     id: 1,
-    url: "https://picsum.photos/seed/love1/800/1000",
+    url: "https://picsum.photos/seed/love1/800/1000.webp",
     caption: "The Spark",
     poetry: "Hazaron chehron mein ek tum hi the,\nJisne dil ko bina kuch kahe chu liya.",
     date: "The Beginning",
@@ -100,7 +124,7 @@ export const MEMORIES: Memory[] = [
   },
   {
     id: 2,
-    url: "https://picsum.photos/seed/love2/800/600",
+    url: "https://picsum.photos/seed/love2/800/600.webp",
     caption: "First Coffee",
     poetry: "Woh chai ki pyaali aur tumhari baatein,\nKaash wahin ruk jaati woh raatein.",
     date: "First Date",
@@ -108,7 +132,7 @@ export const MEMORIES: Memory[] = [
   },
   {
     id: 3,
-    url: "https://picsum.photos/seed/love3/800/1000",
+    url: "https://picsum.photos/seed/love3/800/1000.webp",
     caption: "Sunset Hues",
     poetry: "Suraj dhal raha tha, par roshni tum thi,\nMeri zindagi ki sabse haseen shaam tum thi.",
     date: "Summer Evening",
@@ -116,7 +140,7 @@ export const MEMORIES: Memory[] = [
   },
   {
     id: 4,
-    url: "https://picsum.photos/seed/love4/800/1000",
+    url: "https://picsum.photos/seed/love4/800/1000.webp",
     caption: "Unstoppable Laughter",
     poetry: "Itna hasna ke aankhon mein paani aa jaaye,\nBas tumhare saath hi yeh pagalpan bhaaye.",
     date: "Good Times",
@@ -124,7 +148,7 @@ export const MEMORIES: Memory[] = [
   },
   {
     id: 5,
-    url: "https://picsum.photos/seed/love5/1000/600",
+    url: "https://picsum.photos/seed/love5/1000/600.webp",
     caption: "Quiet Comfort",
     poetry: "Khamoshi mein bhi guftagu ho gayi,\nJab tumhari dhadkan meri ho gayi.",
     date: "Lazy Sunday",
@@ -132,7 +156,7 @@ export const MEMORIES: Memory[] = [
   },
   {
     id: 6,
-    url: "https://picsum.photos/seed/love6/800/1000",
+    url: "https://picsum.photos/seed/love6/800/1000.webp",
     caption: "City Lights",
     poetry: "Sheher ki bheed mein haath thama jo tera,\nLaga ke ab yahi hai basera mera.",
     date: "Night Out",
@@ -140,7 +164,7 @@ export const MEMORIES: Memory[] = [
   },
   {
     id: 7,
-    url: "https://picsum.photos/seed/love7/800/1000",
+    url: "https://picsum.photos/seed/love7/800/1000.webp",
     caption: "Your Smile",
     poetry: "Tumhari ek muskurahat pe hum haar gaye,\nSaare gile shikwe wahin vaar gaye.",
     date: "Just Because",
@@ -148,7 +172,7 @@ export const MEMORIES: Memory[] = [
   },
   {
     id: 8,
-    url: "https://picsum.photos/seed/love8/1000/700",
+    url: "https://picsum.photos/seed/love8/1000/700.webp",
     caption: "Intertwined",
     poetry: "Ungliyan ulajh gayin kuch iss tarah,\nJaise rooh mil gayi ho jis tarah.",
     date: "Walking",
@@ -156,7 +180,7 @@ export const MEMORIES: Memory[] = [
   },
   {
     id: 9,
-    url: "https://picsum.photos/seed/love9/800/1000",
+    url: "https://picsum.photos/seed/love9/800/1000.webp",
     caption: "The Gaze",
     poetry: "Tum jab dekhte ho aise pyaar se,\nLagta hai hum hain sabse khaas re.",
     date: "Dinner Date",
@@ -164,7 +188,7 @@ export const MEMORIES: Memory[] = [
   },
   {
     id: 10,
-    url: "https://picsum.photos/seed/love10/800/1000",
+    url: "https://picsum.photos/seed/love10/800/1000.webp",
     caption: "Favorite Spot",
     poetry: "Yeh jagah khaas hai kyunki tum saath the,\nWoh lamhe, woh pal, jo humne baante.",
     date: "Anniversary",
@@ -172,7 +196,7 @@ export const MEMORIES: Memory[] = [
   },
   {
     id: 11,
-    url: "https://picsum.photos/seed/love11/800/1000",
+    url: "https://picsum.photos/seed/love11/800/1000.webp",
     caption: "Surprise",
     poetry: "Tohfe mein dil diya hai sambhaal rakhna,\nMeri dhadkano ka tum khayal rakhna.",
     date: "Birthday",
@@ -180,7 +204,7 @@ export const MEMORIES: Memory[] = [
   },
   {
     id: 12,
-    url: "https://picsum.photos/seed/love12/800/600",
+    url: "https://picsum.photos/seed/love12/800/600.webp",
     caption: "In The Rain",
     poetry: "Baarish ki boondein aur tumhara saath,\nBheegi hui sadak aur haathon mein haath.",
     date: "Stormy Day",
@@ -188,7 +212,7 @@ export const MEMORIES: Memory[] = [
   },
   {
     id: 13,
-    url: "https://picsum.photos/seed/love13/800/1000",
+    url: "https://picsum.photos/seed/love13/800/1000.webp",
     caption: "Movie Night",
     poetry: "Parde pe kahani chal rahi thi,\nPar meri nazar tum pe dhal rahi thi.",
     date: "Cozy Night",
@@ -196,7 +220,7 @@ export const MEMORIES: Memory[] = [
   },
   {
     id: 14,
-    url: "https://picsum.photos/seed/love14/800/1000",
+    url: "https://picsum.photos/seed/love14/800/1000.webp",
     caption: "Celebration",
     poetry: "Har saal tumhare saath naya lagta hai,\nPurana rishta bhi taaza lagta hai.",
     date: "New Years",
@@ -204,7 +228,7 @@ export const MEMORIES: Memory[] = [
   },
   {
     id: 15,
-    url: "https://picsum.photos/seed/love15/1000/600",
+    url: "https://picsum.photos/seed/love15/1000/600.webp",
     caption: "Getaway",
     poetry: "Safar lamba tha par tum saath the,\nManzil se khoobsurat woh raaste.",
     date: "Road Trip",
@@ -212,7 +236,7 @@ export const MEMORIES: Memory[] = [
   },
   {
     id: 16,
-    url: "https://picsum.photos/seed/love16/800/1000",
+    url: "https://picsum.photos/seed/love16/800/1000.webp",
     caption: "Messy Kitchen",
     poetry: "Thoda jalaa, thoda kaccha tha khana,\nPar sabse pyaara tha woh manzar suhana.",
     date: "Cooking",
@@ -220,7 +244,7 @@ export const MEMORIES: Memory[] = [
   },
   {
     id: 17,
-    url: "https://picsum.photos/seed/love17/800/1000",
+    url: "https://picsum.photos/seed/love17/800/1000.webp",
     caption: "The Melody",
     poetry: "Sangeet ke shor mein ek sukoon tum ho,\nMere dil ki sabse pyaari dhun tum ho.",
     date: "Concert",
@@ -228,7 +252,7 @@ export const MEMORIES: Memory[] = [
   },
   {
     id: 18,
-    url: "https://picsum.photos/seed/love18/800/600",
+    url: "https://picsum.photos/seed/love18/800/600.webp",
     caption: "Silly Us",
     poetry: "Duniya ke liye hum shayad ajeeb hain,\nPar hum ek doosre ke sabse kareeb hain.",
     date: "Fun Day",
@@ -236,7 +260,7 @@ export const MEMORIES: Memory[] = [
   },
   {
     id: 19,
-    url: "https://picsum.photos/seed/love19/800/1000",
+    url: "https://picsum.photos/seed/love19/800/1000.webp",
     caption: "Dreaming",
     poetry: "Aane wala kal kaisa bhi ho,\nBas usme shaamil tum hi ho.",
     date: "Future Talk",
@@ -244,7 +268,7 @@ export const MEMORIES: Memory[] = [
   },
   {
     id: 20,
-    url: "https://picsum.photos/seed/love20/1000/800",
+    url: "https://picsum.photos/seed/love20/1000/800.webp",
     caption: "Forever",
     poetry: "Bees lamhe toh bas shuruaat hain,\nAbhi toh puri zindagi baaki hai.",
     date: "Today",
@@ -374,3 +398,5 @@ export const NOTES: Note[] = [
     color: "bg-blue-50"
   }
 ];
+// Love-o-meter levels on the fun page, bottom → top. Edit freely.
+export const LOVE_METER_LEVELS: string[] = ["a little?", "a lot", "sooo much", "to the moon", "& back ♡"];
